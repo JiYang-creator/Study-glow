@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7fb">
+<title>StudyGlow v3</title>
+<style>
+:root{--bg:#fff7fb;--card:#fff;--ink:#332b38;--muted:#8f8291;--pink:#e7a8c8;--lav:#cbb1ec;--line:#eee3ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:460px;min-height:100vh;margin:auto;padding:18px 16px 92px;background:linear-gradient(180deg,#fff7fb,#f7f5ff)}
+.screen{display:none}.screen.active{display:block}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+h1{font-size:28px;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #e8ddea44}
+.hero{background:linear-gradient(135deg,#ffe8f2,#eee8ff)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.small{font-size:12px;color:var(--muted)}
+.big{font-size:28px;font-weight:850}.bar{height:9px;background:#eee8ee;border-radius:99px;overflow:hidden;margin-top:9px}.fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:99px}
+button{font:inherit;border:0;border-radius:14px;padding:11px 14px;background:#eee4fa;color:#503c61;font-weight:750;cursor:pointer}button.primary{width:100%;background:#c895df;color:#fff;margin-top:10px}button.ghost{background:#f7f1f8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subject{padding:15px;border:1px solid var(--line);border-radius:18px;background:#fff}.emoji{font-size:28px}
+.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#f1e6f7;color:#7b5790;font-size:11px;font-weight:700}
+input,select,textarea{width:100%;border:1px solid #e4d9e5;border-radius:13px;padding:11px;margin:7px 0 11px;background:#fff;font:inherit;color:var(--ink)}
+label{font-size:12px;font-weight:700}.task{padding:11px 0;border-bottom:1px solid #f1eaf1}.task:last-child{border:0}
+.timer{text-align:center;font-size:48px;font-weight:850;margin:18px 0}.center{text-align:center}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,100%);display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;background:transparent;padding:7px 3px;color:#938794;font-size:12px}nav button.active{color:#a34fc1}
+.character{font-size:82px;text-align:center;padding:10px}.room{height:150px;border-radius:20px;background:linear-gradient(#f4eaff 0 65%,#f7dcbf 65%);position:relative;overflow:hidden}.room span{position:absolute;font-size:28px}
+.notice{padding:10px 12px;border-radius:13px;background:#fff5d9;font-size:12px}.success{background:#e8f7ef}.danger{background:#fff0f2}
+.hidden{display:none!important}.tag{font-size:11px;color:#775b82}.example{background:#fbf7fc;border-radius:14px;padding:12px;margin-top:8px}
+.preview{max-width:100%;max-height:180px;border-radius:14px;margin-top:8px}
+.wordrow{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin-bottom:7px}.wordrow input{margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home" class="screen active">
+<div class="top"><div><h1>StudyGlow ✨</h1><div class="sub">처음부터 다시 시작해요.</div></div><span class="pill">Lv. 1</span></div>
+<div class="card hero"><div class="row"><div><div class="small">GLOW POINT</div><div class="big">0 P</div></div><div style="font-size:42px">🌱</div></div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="small" style="margin-top:7px">아직 공부 기록이 없어요. 첫 세션을 시작해보세요!</div></div>
+<div class="card"><b>오늘의 공부</b><div class="task">🇬🇧 English · VocaBloom</div><div class="task">📐 Math · 오늘의 목표 설정</div><button class="primary" onclick="show('session')">🎯 공부 세션 시작</button></div>
+<div class="grid"><button class="subject" onclick="show('english')"><div class="emoji">🇬🇧</div><b>English</b><div class="small">VocaBloom</div></button><button class="subject" onclick="show('math')"><div class="emoji">📐</div><b>Math</b><div class="small">플래너 · 오답</div></button></div>
+</section>
+
+<section id="english" class="screen">
+<div class="top"><div><h1>🇬🇧 English</h1><div class="sub">VocaBloom은 새 단어장만 만들 수 있어요.</div></div><button class="ghost" onclick="show('home')">홈</button></div>
+<div class="card hero"><div class="row"><b>VocaBloom</b><span class="pill">NEW</span></div><p class="small">기존 공부 내역은 가져오지 않아요. 필요한 단어장을 직접 만들고, 공부가 끝난 뒤 기록은 네가 옮길 수 있어요.</p><button class="primary" onclick="show('wordbook')">📚 새 단어장 만들기</button></div>
+<div class="card"><b>📝 백지 테스트</b><p class="small">예문을 외워야 한다면 단어/뜻을 보고 예문을 직접 써보는 방식으로 테스트할 수 있어요.</p><button onclick="show('blank')">백지 테스트 시작</button></div>
+</section>
+
+<section id="wordbook" class="screen">
+<div class="top"><div><h1>📚 단어장 만들기</h1><div class="sub">VocaBloom 데이터는 여기서 새로 시작.</div></div><button class="ghost" onclick="show('english')">뒤로</button></div>
+<div class="card">
+<label>단어장 이름</label><input id="bookName" placeholder="예: School English Unit 1">
+<label>단어 입력</label>
+<div class="wordrow"><input placeholder="단어"><input placeholder="유의어 / 관련 표현"><input placeholder="한국어 뜻"></div>
+<div id="rows"></div>
+<button onclick="addWordRow()">+ 단어 추가</button>
+<button class="primary" onclick="saveBook()">💾 단어장 저장</button>
+</div>
+<div class="card"><b>📷 OCR로 만들기</b><p class="small">기존 VocaBloom처럼 3열 단어장 사진을 넣어 OCR 기능을 연결할 수 있는 자리예요. Unit 제목 행은 단어 데이터에서 제외하는 구조로 설계합니다.</p><input type="file" accept="image/*" capture="environment"></div>
+</section>
+
+<section id="blank" class="screen">
+<div class="top"><div><h1>📝 백지 테스트</h1><div class="sub">예문을 외웠는지 직접 써보세요.</div></div><button class="ghost" onclick="show('english')">뒤로</button></div>
+<div class="card"><span class="pill">EXAMPLE RECALL</span><h2 id="blankWord">아직 단어가 없어요</h2><div class="small">뜻 또는 단어를 보고 예문을 직접 입력하세요.</div><textarea id="blankAnswer" rows="5" placeholder="외운 예문을 직접 써보세요."></textarea><button class="primary" onclick="checkBlank()">채점하기</button><div id="blankResult" class="example hidden"></div></div>
+<div class="notice">💡 실제 단어장에 예문 데이터를 넣으면 이 테스트에서 단어 → 예문, 뜻 → 예문, 빈칸 복원 형태로 확장할 수 있어요.</div>
+</section>
+
+<section id="math" class="screen">
+<div class="top"><div><h1>📐 Math</h1><div class="sub">문제는 종이에, 분석은 StudyGlow에.</div></div><button class="ghost" onclick="show('home')">홈</button></div>
+<div class="card"><b>오늘의 목표</b><input id="mathGoal" placeholder="예: 블랙라벨 1단원 10문제">
+<label>난이도</label><select id="difficulty"><option>🌱 Easy · 기본</option><option>🌿 Normal · 학교 시험</option><option>🔥 Hard · 고난도</option><option>💀 Challenge · 최상위</option></select>
+<label>목표 시간</label><select id="duration"><option>20분</option><option>30분</option><option>45분</option><option>60분</option><option>90분</option></select>
+<div class="notice">예: 🔥 Hard + 블랙라벨 + 60분처럼 네가 직접 설정해요.</div><button class="primary" onclick="makeSession()">⚡ 타임어택 시작</button></div>
+<div class="card"><div class="row"><b>📝 AI 오답 분석</b><span class="pill">PHOTO</span></div><p class="small">문제 사진과 네 풀이를 저장한 뒤, AI가 분석할 수 있는 구조예요.</p>
+<label>문제 사진</label><input id="wrongPhoto" type="file" accept="image/*" capture="environment" onchange="previewPhoto()"><img id="photoPreview" class="preview hidden">
+<label>내 풀이 사진(선택)</label><input id="solutionPhoto" type="file" accept="image/*" capture="environment">
+<label>문제 번호</label><input id="wrongNo" placeholder="예: 17번">
+<label>내가 생각한 풀이</label><textarea id="myWork" rows="4" placeholder="어떻게 풀려고 했는지 적어보세요."></textarea>
+<label>내가 생각하는 틀린 이유</label><select id="wrongReason"><option>모르겠음</option><option>개념 부족</option><option>조건 해석 실수</option><option>공식 적용 실수</option><option>계산 실수</option><option>부호/단위 실수</option><option>시간 부족</option></select>
+<button onclick="analyzeWrong()">🧠 AI 분석 준비하기</button>
+<div id="analysis" class="example hidden"></div>
+<button class="primary" onclick="saveWrong()">📸 오답 저장</button></div>
+<div class="card"><b>🔁 재풀이 큐</b><div class="task">아직 저장된 오답이 없어요.</div></div>
+</section>
+
+<section id="session" class="screen">
+<div class="top"><div><h1>🎯 Focus Session</h1><div class="sub">종이에 직접 풀고 시간과 정확도를 기록해요.</div></div><button class="ghost" onclick="leaveSession()">나가기</button></div>
+<div class="card"><div class="pill" id="sessionDifficulty">Math</div><h3 id="sessionGoal">오늘의 목표</h3><div class="timer" id="timer">00:00:00</div><div class="center small" id="sessionInfo"></div>
+<button class="primary" onclick="finishSession()">완료 · 정확도 입력</button><button style="width:100%;margin-top:8px" onclick="leaveSession()">⏹ 세션 종료</button></div>
+<div class="notice danger">📵 앱을 나가거나 다른 화면으로 이동하면 타이머가 자동 종료됩니다.</div>
+</section>
+
+<section id="glow" class="screen">
+<div class="top"><div><h1>✨ My Glow</h1><div class="sub">포인트로 캐릭터와 방을 키워요.</div></div><button class="ghost" onclick="show('home')">홈</button></div>
+<div class="card"><div class="character">🌱</div><div class="center"><b>Glow Lv. 1</b><div class="small">0 P</div></div></div>
+<div class="card"><b>🏡 Study Room</b><div class="room"><span style="left:18px;top:22px">🪴</span><span style="left:125px;top:70px">🪑</span><span style="right:18px;top:24px">📚</span></div></div>
+<div class="card"><b>🪙 Point Shop</b><div class="small" style="margin:8px 0">공부 포인트가 쌓이면 아이템을 구매할 수 있어요.</div><div class="grid"><button>🪴 화분 · 40P</button><button>🛋️ 소파 · 80P</button><button>🖼️ 그림 · 120P</button><button>🎹 피아노 · 200P</button></div></div>
+</section>
+
+<nav><button class="active" onclick="show('home',this)">🏠<br>Home</button><button onclick="show('english',this)">🇬🇧<br>English</button><button onclick="show('math',this)">📐<br>Math</button><button onclick="show('glow',this)">✨<br>Glow</button></nav>
+</div>
+<script>
+let active=false,t=0,id=null,goal='',diff='',dur='';
+function show(x,b){if(active&&x!=='session'){stopTimer();}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(x).classList.add('active');if(b){document.querySelectorAll('nav button').forEach(n=>n.classList.remove('active'));b.classList.add('active')}}
+function addWordRow(){const d=document.createElement('div');d.className='wordrow';d.innerHTML='<input placeholder="단어"><input placeholder="유의어 / 관련 표현"><input placeholder="한국어 뜻">';document.getElementById('rows').appendChild(d)}
+function saveBook(){const n=document.getElementById('bookName').value.trim()||'새 단어장';alert('📚 "'+n+'" 단어장이 저장됐어요. 기존 공부 내역은 가져오지 않습니다.');show('english')}
+function checkBlank(){const a=document.getElementById('blankAnswer').value.trim();const r=document.getElementById('blankResult');r.classList.remove('hidden');r.textContent=a?'✍️ 답안을 기록했어요. 실제 채점은 단어장에 저장된 예문과 비교하도록 연결할 수 있어요.':'답안을 먼저 써주세요.'}
+function previewPhoto(){const f=document.getElementById('wrongPhoto').files[0],img=document.getElementById('photoPreview');if(f){img.src=URL.createObjectURL(f);img.classList.remove('hidden')}}
+function analyzeWrong(){const reason=document.getElementById('wrongReason').value,work=document.getElementById('myWork').value.trim();const a=document.getElementById('analysis');a.classList.remove('hidden');a.innerHTML='<b>🧠 AI 분석 입력 준비</b><br><span class="small">선택한 원인: '+reason+'<br>풀이 설명: '+(work||'미입력')+'<br><br>문제 사진 + 풀이 사진 + 풀이 설명을 AI 분석 모델에 전달하면 <b>핵심 개념 → 오류 지점 → 올바른 접근 → 다음에 주의할 점</b> 형식으로 분석하도록 연결할 수 있어요.</span>'}
+function saveWrong(){const n=document.getElementById('wrongNo').value.trim()||'미입력';alert('📸 '+n+' 오답이 저장됐어요.');}
+function makeSession(){goal=document.getElementById('mathGoal').value.trim()||'오늘의 수학 목표';diff=document.getElementById('difficulty').value;dur=document.getElementById('duration').value;document.getElementById('sessionGoal').textContent=goal;document.getElementById('sessionDifficulty').textContent=diff;document.getElementById('sessionInfo').textContent='목표 시간 '+dur+' · 종이에 직접 풀기';document.getElementById('session').classList.add('active');document.querySelectorAll('.screen').forEach(s=>{if(s.id!=='session')s.classList.remove('active')});startTimer()}
+function startTimer(){t=0;active=true;clearInterval(id);id=setInterval(()=>{t++;render()},1000)}
+function render(){let h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;document.getElementById('timer').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+function stopTimer(){clearInterval(id);id=null;active=false}
+function leaveSession(){stopTimer();show('home')}
+function finishSession(){stopTimer();const a=prompt('이번 세션 정확도(%)를 입력하세요.');const n=Number(a);if(n>=80)alert('✨ 80% 이상! 보상 포인트를 받을 수 있어요.');else if(Number.isFinite(n))alert('세션 완료! 정확도 '+n+'%로 기록할 수 있어요.');show('home')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stopTimer()});
+window.addEventListener('pagehide',()=>{if(active)stopTimer()});
+</script>
+</body></html>
